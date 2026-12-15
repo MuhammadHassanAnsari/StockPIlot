@@ -124,7 +124,7 @@ fetch('data.csv')
             data: {
                 labels: ['In Stock', 'Low Stock', 'Out of Stock'],
                 datasets: [{
-                    label: '# of Votes',
+                    label: ' of Votes',
                     data: [stock_stats.iStockCount, stock_stats.lowStockCount, stock_stats.outOfStockCount],
                     borderWidth: 1,
                     backgroundColor: ['#22C55E', '#EAB308', '#EF4444']
