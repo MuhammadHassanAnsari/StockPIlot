@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockPilot | Products</title>
+    <link rel="stylesheet" href="../CSS/products.css">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2 class="logo">Stock<span>Pilot.</span></h2>
+
+            <p class="menu-title">MENU</p>
+
+            <nav>
+                <a href="../index.html">▦ Dashboard</a>
+                <a href="products.html" class="active">▣ Products</a>
+                <a href="#">▤ Inventory</a>
+                <a href="#">🛒 Orders</a>
+                <a href="#">♧ Suppliers</a>
+                <a href="#">▥ Reports</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#">⚙ Settings</a>
+                <a href="#">↪ Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Products</h1>
+                    <p>Manage and monitor all your products.</p>
+                </div>
+
+                <div class="profile">
+                    <div class="notification">♧</div>
+                    <div class="avatar">HA</div>
+                    <div>
+                        <h4>Admin</h4>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </header>
+
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">▣</div>
+                    <p>Total Products</p>
+                    <h2 id="total-products">--</h2>
+                    <small>Products in catalog</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>In Stock</p>
+                    <h2 id="in-stock">--</h2>
+                    <small>Available products</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow">!</div>
+                    <p>Low Stock</p>
+                    <h2 id="low-stock">--</h2>
+                    <small>Products running low</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">×</div>
+                    <p>Out of Stock</p>
+                    <h2 id="out-stock">--</h2>
+                    <small>Products unavailable</small>
+                </div>
+
+            </section>
+
+
+            <section class="panel products-page-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>All Products</h3>
+                        <p>View, search and manage your inventory.</p>
+                    </div>
+
+                    <button class="add-product-btn">+ Add Product</button>
+                </div>
+
+
+                <div class="product-filters">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input
+                            type="text"
+                            id="search-product"
+                            placeholder="Search by product name or ID..."
+                        >
+                    </div>
+
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                    </select>
+
+                    <select id="status-filter">
+                        <option value="all">All Status</option>
+                        <option value="In Stock">In Stock</option>
+                        <option value="Low Stock">Low Stock</option>
+                        <option value="Out of Stock">Out of Stock</option>
+                    </select>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PRODUCT ID</th>
+                                <th>PRODUCT NAME</th>
+                                <th>CATEGORY</th>
+                                <th>PRICE</th>
+                                <th>QUANTITY</th>
+                                <th>SUPPLIER</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="product-table-body">
+                            <tr>
+                                <td colspan="7" class="empty-message">
+                                    Import your CSV data to view products.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="product-pagination">
+
+                    <p id="page-info">Showing 0 products</p>
+
+                    <div>
+                        <button id="previous-btn" disabled>Previous</button>
+                        <button id="next-btn" disabled>Next</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../JS/products.js"></script>
+
+</body>
+</html>

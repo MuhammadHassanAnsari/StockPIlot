@@ -127,7 +127,7 @@ fetch('data.csv')
                     label: '# of Votes',
                     data: [stock_stats.iStockCount, stock_stats.lowStockCount, stock_stats.outOfStockCount],
                     borderWidth: 1,
-                    backgroundColor: ['#22C55E', '#EAB308', '#EF4444'] 
+                    backgroundColor: ['#22C55E', '#EAB308', '#EF4444']
                 }]
             },
             options: {
