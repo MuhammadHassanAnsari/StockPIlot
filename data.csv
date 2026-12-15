@@ -1,0 +1,33 @@
+
+product_id,name,category,price,quantity,supplier
+P001,Laptop,Electronics,80000,15,TechWorld
+P002,Mobile,Electronics,45000,3,DigitalHub
+P003,Keyboard,Accessories,5000,0,TechWorld
+P004,Mouse,Accessories,2500,25,DigitalHub
+P005,Monitor,Electronics,35000,8,ScreenPro
+P006,Headphones,Accessories,7500,4,SoundMax
+P007,Printer,Electronics,28000,12,OfficeTech
+P008,USB Cable,Accessories,800,50,DigitalHub
+P009,Power Bank,Electronics,6500,2,VoltStore
+P010,Webcam,Electronics,9000,0,TechWorld
+P011,Office Chair,Furniture,22000,7,ComfortZone
+P012,Office Table,Furniture,30000,5,ComfortZone
+P013,Notebook,Stationery,300,100,PaperPlus
+P014,Pen,Stationery,100,200,PaperPlus
+P015,Marker,Stationery,250,3,PaperPlus
+P016,Desk Lamp,Accessories,3500,18,LightHouse
+P017,Router,Electronics,8500,6,NetConnect
+P018,Speaker,Accessories,12000,0,SoundMax
+P019,Tablet,Electronics,55000,9,DigitalHub
+P020,Hard Drive,Storage,14000,4,DataStore
+P021,SSD 512GB,Storage,18000,11,DataStore
+P022,Flash Drive,Storage,1800,30,DataStore
+P023,Projector,Electronics,65000,2,OfficeTech
+P024,Microphone,Accessories,11000,8,SoundMax
+P025,Whiteboard,Stationery,4500,14,PaperPlus
+P026,Bookshelf,Furniture,16000,3,ComfortZone
+P027,Smart Watch,Electronics,12500,20,TechWorld
+P028,HDMI Cable,Accessories,1200,0,DigitalHub
+P029,Calculator,Stationery,1800,16,PaperPlus
+P030,External SSD,Storage,25000,5,DataStore
+

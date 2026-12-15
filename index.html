@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockPilot | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h2 class="logo">Stock<span>Pilot.</span></h2>
+
+            <p class="menu-title">MENU</p>
+
+            <nav>
+                <a href="#" class="active">▦ Dashboard</a>
+                <a href="#">▣ Products</a>
+                <a href="#">▤ Inventory</a>
+                <a href="#">🛒 Orders</a>
+                <a href="#">♧ Suppliers</a>
+                <a href="#">▥ Reports</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#">⚙ Settings</a>
+                <a href="#">↪ Logout</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's what's happening with your store.</p>
+                </div>
+
+                <div class="profile">
+                    <div class="notification">♧</div>
+                    <div class="avatar">HA</div>
+                    <div>
+                        <h4>Admin</h4>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </header>
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">▣</div>
+                    <p>Total Products</p>
+                    <h2 class="totalProduct">--</h2>
+                    <small>Products in catalog</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">$</div>
+                    <p>Stock Value</p>
+                    <h2 class="stockValue">--</h2>
+                    <small>Total inventory worth</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow">!</div>
+                    <p>Low Stock</p>
+                    <h2 class="lowStock">--</h2>
+                    <small>Products running low</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">×</div>
+                    <p>Out of Stock</p>
+                    <h2 class="outStock">--</h2>
+                    <small>Products unavailable</small>
+                </div>
+
+            </section>
+
+            <section class="content-grid">
+
+                <div class="panel inventory-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Inventory Overview</h3>
+                            <p>Current stock distribution</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="myChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel stock-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Stock Status</h3>
+                            <p>Product availability</p>
+                        </div>
+                    </div>
+
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <span class="dot green-dot"></span>
+                            <span>In Stock</span>
+                        </div>
+                        <strong class="in-stock">--</strong>
+                    </div>
+
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <span class="dot yellow-dot"></span>
+                            <span>Low Stock</span>
+                        </div>
+                        <strong class="low-stock">--</strong>
+                    </div>
+
+                    <div class="stock-item">
+                        <div class="stock-info">
+                            <span class="dot red-dot"></span>
+                            <span>Out of Stock</span>
+                        </div>
+                        <strong class="outstock">--</strong>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="panel products-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Products</h3>
+                        <p>Overview of your latest products</p>
+                    </div>
+
+                    <a href="#" class="view-all">View All →</a>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PRODUCT</th>
+                                <th>PRICE</th>
+                                <th>QUANTITY</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="product-name">
+                                        <div class="product-icon">💻</div>
+                                        <span>Laptop</span>
+                                    </div>
+                                </td>
+                                <td>Rs. 80,000</td>
+                                <td>5</td>
+                                <td><span class="status in-stock">In Stock</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="product-name">
+                                        <div class="product-icon">📱</div>
+                                        <span>Mobile</span>
+                                    </div>
+                                </td>
+                                <td>Rs. 30,000</td>
+                                <td>3</td>
+                                <td><span class="status low-stock">Low Stock</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="product-name">
+                                        <div class="product-icon">⌨️</div>
+                                        <span>Keyboard</span>
+                                    </div>
+                                </td>
+                                <td>Rs. 5,000</td>
+                                <td>0</td>
+                                <td><span class="status out-stock">Out of Stock</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
