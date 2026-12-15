@@ -6,6 +6,9 @@ let inStockProduct = document.getElementById("in-stock");
 let lowStock = document.getElementById('low-stock');
 let outStock = document.getElementById("out-stock");
 let nextBtn = document.getElementById("next-btn");
+let prevBtn = document.getElementById("previous-btn");
+
+
 
 fetch('../data.csv')
     .then(function (response) {
@@ -169,17 +172,39 @@ fetch('../data.csv')
 
 
         let currentPage = 1;
-        let itemperPage = 10;
+        let itemperPage = 11;
+        let totalPages = Math.ceil(length_of_product / itemperPage);
+
+
+
 
         nextBtn.addEventListener("click", () => {
-             let currentPage_inc = currentPage++;
-            //  console.log(currentPage_inc);
-             
+            if (currentPage < totalPages) {
+
+                currentPage++;
+                //  console.log(currentPage_inc);
+
+                let startIndex = (currentPage - 1) * itemperPage;
+                let endIndex = startIndex + itemperPage;
+                let newpageContent = final_Object_result.slice(startIndex, endIndex);
+                showProduct(newpageContent);
+            }
         })
+
 
         //    console.log(newpageContent);
 
+        prevBtn.addEventListener("click", () => {
+            if (currentPage > 1) {
+                currentPage--;
+                //  console.log(currentPage_inc);
 
+                let startIndex = (currentPage - 1) * itemperPage;
+                let endIndex = startIndex + itemperPage;
+                let newpageContent = final_Object_result.slice(startIndex, endIndex);
+                showProduct(newpageContent);
+            }
+        })
 
 
 
