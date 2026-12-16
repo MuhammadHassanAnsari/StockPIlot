@@ -2,7 +2,7 @@
     margin-top: 5px;
 }
 
-.add-product-btn {
+#add-product-btn {
     background: #f07835;
     color: white;
     border: none;
@@ -12,9 +12,113 @@
     cursor: pointer;
 }
 
-.add-product-btn:hover {
+#add-product-btn a {
+    color: white;
+    text-decoration: none;
+}
+
+#add-product-btn:hover {
     background: #e56829;
     color: white;
+}
+
+
+.add-product-card {
+    display: block;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e8e8e8;
+    margin-bottom: 25px;
+}
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.form-header h2 {
+    font-size: 20px;
+    color: #242424;
+    margin-bottom: 6px;
+}
+
+.form-header p {
+    font-size: 13px;
+    color: #888888;
+}
+
+.close-form-btn {
+    border: none;
+    background: transparent;
+    font-size: 27px;
+    color: #777777;
+    cursor: pointer;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333333;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dddddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 13px;
+    background: #ffffff;
+    color: #242424;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #f07835;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancel-btn,
+.save-product-btn {
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cancel-btn {
+    background: #ffffff;
+    color: #555555;
+    border: 1px solid #dddddd;
+}
+
+.save-product-btn {
+    background: #f07835;
+    color: #ffffff;
+    border: 1px solid #f07835;
 }
 
 
@@ -58,6 +162,7 @@
 .search-box:focus-within {
     border-color: #f07835;
 }
+
 
 .products-page-panel table {
     min-width: 850px;
@@ -156,6 +261,14 @@
     .product-pagination {
         gap: 12px;
         flex-wrap: wrap;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .add-product-card {
+        padding: 18px;
     }
 
     .products-page-panel .panel-heading {

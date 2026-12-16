@@ -9,6 +9,14 @@ let nextBtn = document.getElementById("next-btn");
 let prevBtn = document.getElementById("previous-btn");
 let category = document.getElementById("category-filter");
 let statusFilter = document.getElementById("status-filter");
+let addProduct = document.querySelector(".save-product-btn");
+let nameInput = document.getElementById("product-name");
+let idInput = document.getElementById("product-id");
+let priceInput = document.getElementById("product-price");
+let quanInput = document.getElementById("product-quantity");
+let suppInput = document.getElementById("product-supplier");
+let categorysec = document.getElementById("product-category");
+let form = document.getElementById("add-product-form");
 
 fetch('../data.csv')
     .then(function (response) {
@@ -95,7 +103,7 @@ fetch('../data.csv')
         // console.log(final_Object_result);
         tableBody.innerHTML = "";
 
-        let newpageContent = final_Object_result.slice(0, 9);
+        let newpageContent = final_Object_result.slice(0, 4);
 
         function showProduct(product) {
             tableBody.innerHTML = "";
@@ -172,7 +180,7 @@ fetch('../data.csv')
 
 
         let currentPage = 1;
-        let itemperPage = 11;
+        let itemperPage = 4;
         let totalPages = Math.ceil(length_of_product / itemperPage);
 
 
@@ -249,6 +257,38 @@ fetch('../data.csv')
             currentPage = 1;
             showProduct(d);
         })
+
+        addProduct.addEventListener("click", (event) => {
+            event.preventDefault();
+            let id_value = idInput.value.toLowerCase();
+            let name_value = nameInput.value.toLowerCase();
+            let price_value = priceInput.value.toLowerCase();
+            let quan_value = quanInput.value.toLowerCase();
+            let supp_value = suppInput.value.toLowerCase();
+            let cate_value = categorysec.value.toLowerCase();
+
+            console.log(id_value, name_value, price_value, quan_value, supp_value, cate_value);
+
+            let form_value = {
+
+                id_value: idInput.value,
+                name_value: nameInput.value,
+                cate_value: categorysec.value,
+                price_value: Number(priceInput.value),
+                quan_value: Number(quanInput.value),
+                supp_value: suppInput.value
+
+            }
+
+            form.reset();
+
+            final_Object_result.push(form_value);
+            // console.log(c);
+            showProduct(final_Object_result);
+            form_value = "";
+
+        })
+
 
 
     })
