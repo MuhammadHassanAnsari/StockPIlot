@@ -7,8 +7,8 @@ let lowStock = document.getElementById('low-stock');
 let outStock = document.getElementById("out-stock");
 let nextBtn = document.getElementById("next-btn");
 let prevBtn = document.getElementById("previous-btn");
-
-
+let category = document.getElementById("category-filter");
+let statusFilter = document.getElementById("status-filter");
 
 fetch('../data.csv')
     .then(function (response) {
@@ -206,10 +206,49 @@ fetch('../data.csv')
             }
         })
 
+        category.addEventListener("change", () => {
+            let category_Value = category.value;
+            let f;
 
 
+            if (category_Value === "all") {
+                f = final_Object_result;
+
+            } else {
+                f = final_Object_result.filter((product) => {
+                    return product.category.toLowerCase() == category_Value.toLowerCase();
+                })
+            }
 
 
+            currentPage = 1;
+            showProduct(f);
+
+
+        })
+
+
+        statusFilter.addEventListener("change", () => {
+            let status_value = statusFilter.value.trim();
+            let d;
+
+            if (status_value === "all") {
+                d = final_Object_result;
+            } else {
+                d = final_Object_result.filter((stock) => {
+                    if (status_value === "In Stock") {
+                        return stock.quantity > 5;
+                    } else if (status_value === "Low Stock") {
+                        return stock.quantity >= 1 && stock.quantity <= 5;
+                    } else if (status_value === "Out of Stock") {
+                        return stock.quantity === 0;
+                    }
+                })
+            }
+
+            currentPage = 1;
+            showProduct(d);
+        })
 
 
     })
