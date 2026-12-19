@@ -280,11 +280,12 @@ fetch('../data.csv')
 
             }
 
-            form.reset();
-
             final_Object_result.push(form_value);
-            // console.log(c);
+            currentPage = totalPages;
             showProduct(final_Object_result);
+            // form.reset();
+
+            // console.log(c);
             form_value = "";
 
         })
