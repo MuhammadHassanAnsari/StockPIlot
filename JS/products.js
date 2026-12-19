@@ -260,29 +260,38 @@ fetch('../data.csv')
 
         addProduct.addEventListener("click", (event) => {
             event.preventDefault();
-            let id_value = idInput.value.toLowerCase();
-            let name_value = nameInput.value.toLowerCase();
-            let price_value = priceInput.value.toLowerCase();
-            let quan_value = quanInput.value.toLowerCase();
-            let supp_value = suppInput.value.toLowerCase();
-            let cate_value = categorysec.value.toLowerCase();
+            let product_id = idInput.value.toLowerCase();
+            let name = nameInput.value.toLowerCase();
+            let category = categorysec.value.toLowerCase();
+            let price = priceInput.value.toLowerCase();
+            let quantity = quanInput.value.toLowerCase();
+            let supplier = suppInput.value.toLowerCase();
 
-            console.log(id_value, name_value, price_value, quan_value, supp_value, cate_value);
+            console.log(product_id, name, category, price, quantity, supplier);
 
             let form_value = {
 
-                id_value: idInput.value,
-                name_value: nameInput.value,
-                cate_value: categorysec.value,
-                price_value: Number(priceInput.value),
-                quan_value: Number(quanInput.value),
-                supp_value: suppInput.value
+                product_id: idInput.value,
+                name: nameInput.value,
+                category: categorysec.value,
+                price: Number(priceInput.value),
+                quantity: Number(quanInput.value),
+                supplier: suppInput.value
 
             }
 
             final_Object_result.push(form_value);
+            totalPages = Math.ceil(final_Object_result.length / itemperPage);
             currentPage = totalPages;
-            showProduct(final_Object_result);
+
+            let startIndex = (currentPage - 1) * itemperPage;
+            let endIndex = startIndex + itemperPage;
+            let newpageContent = final_Object_result.slice(startIndex, endIndex);
+            showProduct(newpageContent);
+            
+
+
+            // showProduct(final_Object_result);
             // form.reset();
 
             // console.log(c);
