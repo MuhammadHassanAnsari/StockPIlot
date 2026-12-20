@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockPilot | Inventory</title>
+
+    <link rel="stylesheet" href="../CSS/inventory.css">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <h2 class="logo">Stock<span>Pilot.</span></h2>
+
+            <p class="menu-title">MENU</p>
+
+            <nav>
+                <a href="../index.html">▦ Dashboard</a>
+                <a href="product.html">▣ Products</a>
+                <a href="../HTML/inventory.html" class="active">▤ Inventory</a>
+                <a href="#">🛒 Orders</a>
+                <a href="#">♧ Suppliers</a>
+                <a href="#">▥ Reports</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#">⚙ Settings</a>
+                <a href="#">↪ Logout</a>
+            </div>
+
+        </aside>
+
+
+           <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h1>Inventory</h1>
+                    <p>Track and manage your stock levels.</p>
+                </div>
+
+                <div class="profile">
+                    <div class="notification">♧</div>
+                    <div class="avatar">HA</div>
+
+                    <div>
+                        <h4>Admin</h4>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">▤</div>
+                    <p>Total Items</p>
+                    <h2 id="inventory-total">--</h2>
+                    <small>Items in inventory</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>In Stock</p>
+                    <h2 id="inventory-in-stock">--</h2>
+                    <small>Available items</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow">!</div>
+                    <p>Low Stock</p>
+                    <h2 id="inventory-low-stock">--</h2>
+                    <small>Items running low</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">×</div>
+                    <p>Out of Stock</p>
+                    <h2 id="inventory-out-stock">--</h2>
+                    <small>Unavailable items</small>
+                </div>
+
+            </section>
+
+
+            <section class="panel inventory-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Stock Distribution</h3>
+                        <p>Overview of your current stock levels.</p>
+                    </div>
+                </div>
+
+                <div class="distribution-grid">
+
+                    <div class="distribution-item">
+                        <div class="distribution-heading">
+                            <span>In Stock</span>
+                            <strong id="distribution-in">--</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill green-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="distribution-item">
+                        <div class="distribution-heading">
+                            <span>Low Stock</span>
+                            <strong id="distribution-low">--</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill yellow-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="distribution-item">
+                        <div class="distribution-heading">
+                            <span>Out of Stock</span>
+                            <strong id="distribution-out">--</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill red-fill"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="panel inventory-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Inventory Overview</h3>
+                        <p>Manage quantities and stock availability.</p>
+                    </div>
+
+                    <button class="inventory-action-btn" id="add-stock-btn">
+                        + Add Stock
+                    </button>
+
+                </div>
+
+
+                <div class="product-filters">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="text" id="inventory-search" placeholder="Search by product name or ID...">
+                    </div>
+
+                    <select id="inventory-category">
+                        <option value="all">All Categories</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="accessories">Accessories</option>
+                        <option value="furniture">Furniture</option>
+                        <option value="stationery">Stationery</option>
+                        <option value="storage">Storage</option>
+                    </select>
+
+                    <select id="inventory-status">
+                        <option value="all">All Status</option>
+                        <option value="In Stock">In Stock</option>
+                        <option value="Low Stock">Low Stock</option>
+                        <option value="Out of Stock">Out of Stock</option>
+                    </select>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>PRODUCT ID</th>
+                                <th>PRODUCT NAME</th>
+                                <th>CATEGORY</th>
+                                <th>QUANTITY</th>
+                                <th>SUPPLIER</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inventory-table-body">
+
+                            <tr>
+                                <td colspan="7" class="empty-message">
+                                    Inventory data will appear here.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="inventory-pagination">
+                    <p>Showing <span id="inventory-page-item">0</span> items</p>
+
+                    <div>
+                        <button id="inventory-previous">Previous</button>
+                        <button id="inventory-next">Next</button>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <section class="inventory-bottom">
+
+                <!-- RECENT MOVEMENTS -->
+                <div class="panel inventory-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Stock Movements</h3>
+                            <p>Latest inventory activity.</p>
+                        </div>
+                    </div>
+
+                    <div class="movement-list" id="movement-list">
+
+                        <div class="movement-item">
+                            <div class="movement-icon added">+</div>
+
+                            <div>
+                                <h4>Stock Added</h4>
+                                <p>Recent stock updates will appear here.</p>
+                            </div>
+                        </div>
+
+                        <div class="movement-item">
+                            <div class="movement-icon removed">−</div>
+
+                            <div>
+                                <h4>Stock Reduced</h4>
+                                <p>Product quantity changes will appear here.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel inventory-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Low Stock Alerts</h3>
+                            <p>Products that need attention.</p>
+                        </div>
+                    </div>
+
+                    <div id="low-stock-alerts">
+
+                        <div class="alert-empty">
+                            <span>!</span>
+                            <p>Low stock alerts will appear here.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+<script src="../JS/inventory.js"></script>
+</body>
+
+</html>
