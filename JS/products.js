@@ -284,21 +284,30 @@ fetch('../data.csv')
             totalPages = Math.ceil(final_Object_result.length / itemperPage);
             currentPage = totalPages;
 
+
+            localStorage.setItem("product", JSON.stringify(final_Object_result));
+
             let startIndex = (currentPage - 1) * itemperPage;
             let endIndex = startIndex + itemperPage;
             let newpageContent = final_Object_result.slice(startIndex, endIndex);
+
             showProduct(newpageContent);
-            
 
 
             // showProduct(final_Object_result);
-            // form.reset();
+            form.reset();
 
             // console.log(c);
-            form_value = "";
+            // form_value = "";
 
         })
 
 
+        let result = localStorage.getItem("product");
+        let a = JSON.parse(result);
+
+        if (a !== null) {
+            final_Object_result = a;
+        }
 
     })
