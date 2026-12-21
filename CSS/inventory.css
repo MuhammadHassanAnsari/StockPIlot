@@ -68,6 +68,37 @@
     background: #e65b5b;
 }
 
+
+.instock-status  {
+    background: #e6f7ee;
+    color: #26a269;
+    padding: 8px 12px !important;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.lowstock-status {
+    background: #fff6df;
+    color: #e7a52b;
+    padding: 6px 12px !important;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.outstock-status  {
+    background: #ffe9e9;
+    color: #e65b5b;
+    padding: 8px 12px !important;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
 .inventory-panel .product-filters {
     display: flex;
     align-items: center;

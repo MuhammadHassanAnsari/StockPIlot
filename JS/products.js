@@ -144,14 +144,14 @@ fetch('../data.csv')
 
                 if (product.quantity === 0) {
                     stattd.innerText = "Out of Stock";
-                    stattd.classList.add("status-in-stock");
+                    stattd.classList.add("status-out-stock");
                 } else if (product.quantity <= 5) {
                     stattd.innerText = "Low Stock";
                     stattd.classList.add("status-low-stock");
 
                 } else {
                     stattd.innerText = "In Stock";
-                    stattd.classList.add("status-out-stock");
+                    stattd.classList.add("status-in-stock");
 
                 }
 
