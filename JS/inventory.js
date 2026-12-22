@@ -14,6 +14,17 @@ let nextBtn = document.getElementById("inventory-next");
 let prevBtn = document.getElementById("inventory-previous");
 let category = document.getElementById("inventory-category");
 let statusSection = document.getElementById("inventory-status");
+let showPage = document.getElementById("inventory-page-item");
+let addStockBtn = document.querySelector(".inventory-action-btn");
+let nameInput = document.getElementById("product-name");
+let idInput = document.getElementById("product-id");
+let priceInput = document.getElementById("product-price");
+let quanInput = document.getElementById("product-quantity");
+let suppInput = document.getElementById("product-supplier");
+let categorysec = document.getElementById("product-category");
+let inventoryForm = document.getElementById("inventory-product-form");
+
+
 
 
 fetch('../data.csv')
@@ -140,10 +151,8 @@ fetch('../data.csv')
                 deleteBtn.innerHTML = '<i class="fa-solid fa-trash" style="color: rgb(255, 0, 0);"></i>';
                 deleteBtn.style.backgroundColor = "white";
                 deleteBtn.style.border = "0";
+                deleteBtn.classList.add("delete-btn");
                 actiontd.appendChild(deleteBtn);
-
-
-
 
                 td.textContent = productlist.product_id;
                 ntd.textContent = productlist.name;
@@ -154,6 +163,7 @@ fetch('../data.csv')
                 // actiontd.textContent = 
 
                 tableBody.appendChild(tr);
+
 
 
                 if (productlist.quantity === 0) {
@@ -174,6 +184,27 @@ fetch('../data.csv')
         }
 
         showProduct(slice_result);
+
+
+        tableBody.addEventListener("click", (e) => {
+            let clickBtn = e.target.closest(".delete-btn");
+            //   console.log(clickBtn);
+
+            if (clickBtn && clickBtn.classList.contains("delete-btn")) {
+                // console.log("Delete Button");
+                let clickRow = clickBtn.closest("tr");
+                // console.log(clickRow);
+
+                let removeClickrow = clickRow.remove();
+                // console.log(removeClickrow);
+
+
+            }
+
+
+        })
+
+  
 
         searchBar.addEventListener("input", () => {
             let inputValue = searchBar.value;
@@ -263,6 +294,53 @@ fetch('../data.csv')
 
         })
 
+        showPage.textContent = lengthofProduct;
+
+
+        inventoryForm.addEventListener("click", (event) => {
+            event.preventDefault();
+            let product_id = idInput.value.toLowerCase();
+            let name = nameInput.value.toLowerCase();
+            let category = categorysec.value.toLowerCase();
+            let price = priceInput.value;
+            let quantity = quanInput.value;
+            let supplier = suppInput.value.toLowerCase();
+
+            console.log(product_id, name, category, price, quantity, supplier);
+            let form_value = {
+
+                product_id: idInput.value,
+                name: nameInput.value,
+                category: categorysec.value,
+                price: Number(priceInput.value),
+                quantity: Number(quanInput.value),
+                supplier: suppInput.value
+
+            }
+
+            final_Object_result.push(form_value);
+            calculatePage = Math.ceil(final_Object_result.length / itemperPage);
+            currentPage = calculatePage;
+
+
+            localStorage.setItem("product", JSON.stringify(final_Object_result));
+
+            let startIndex = (currentPage - 1) * itemperPage;
+            let endIndex = startIndex + itemperPage;
+            let newpageContent = final_Object_result.slice(startIndex, endIndex);
+
+            showProduct(newpageContent);
+
+            // inventoryForm.reset();
+        })
+
+
+        let resultStorage = localStorage.getItem("product");
+        let convert = JSON.parse(resultStorage);
+
+        if (convert != null) {
+            final_Object_result = convert;
+        }
 
 
     })

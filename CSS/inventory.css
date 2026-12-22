@@ -57,7 +57,7 @@
 
 .green-fill {
     background: #26a269;
-     /* width: 50%; */
+    /* width: 50%; */
 }
 
 .yellow-fill {
@@ -69,7 +69,7 @@
 }
 
 
-.instock-status  {
+.instock-status {
     background: #e6f7ee;
     color: #26a269;
     padding: 8px 12px !important;
@@ -89,13 +89,94 @@
     display: inline-block;
 }
 
-.action{
-    /* display: flex; */
-    /* align-items: right; */
-    /* justify-content: ; */
+#inventory-product-form {
+    background: #ffffff;
+    padding: 25px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-top: 20px;
 }
 
-.outstock-status  {
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333333;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dcdfe4;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #242424;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s ease;
+    box-sizing: border-box;
+}
+
+.form-group input::placeholder {
+    color: #a0a0a0;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #f07835;
+    box-shadow: 0 0 0 3px rgba(240, 120, 53, 0.12);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.form-actions button {
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cancel-btn {
+    background: #ffffff;
+    border: 1px solid #dcdfe4;
+    color: #555555;
+}
+
+.cancel-btn:hover {
+    background: #f3f4f6;
+}
+
+.save-product-btn {
+    background: #f07835;
+    color: #ffffff;
+    border: 1px solid #f07835;
+}
+
+.save-product-btn:hover {
+    background: #e56829;
+    border-color: #e56829;
+}
+
+.outstock-status {
     background: #ffe9e9;
     color: #e65b5b;
     padding: 8px 12px !important;
@@ -253,6 +334,12 @@
     margin-top: 25px;
 }
 
+
+.action button {
+    margin-right: 15px;
+    cursor: pointer;
+}
+
 .alert-empty span {
     width: 35px;
     height: 35px;
@@ -306,5 +393,21 @@
     .inventory-action-btn {
         padding: 9px 11px;
         font-size: 11px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #inventory-product-form {
+        padding: 18px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions button {
+        width: 100%;
     }
 }

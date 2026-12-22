@@ -38,7 +38,7 @@
         </aside>
 
 
-           <main class="main-content">
+        <main class="main-content">
 
             <header class="topbar">
 
@@ -226,6 +226,55 @@
 
             </section>
 
+            <form id="inventory-product-form">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="product-id">Product ID</label>
+                        <input type="text" id="product-id" placeholder="e.g. P031" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-name">Product Name</label>
+                        <input type="text" id="product-name" placeholder="Enter product name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-category">Category</label>
+                        <select id="product-category" required>
+                            <option value="">Select category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Stationery">Stationery</option>
+                            <option value="Storage">Storage</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-price">Price (PKR)</label>
+                        <input type="number" id="product-price" placeholder="Enter price" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-quantity">Quantity</label>
+                        <input type="number" id="product-quantity" placeholder="Enter quantity" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-supplier">Supplier</label>
+                        <input type="text" id="product-supplier" placeholder="Enter supplier name" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="cancel-btn" id="cancel-form-btn">Cancel</button>
+                    <button type="submit" class="save-product-btn">Add Product</button>
+                </div>
+
+            </form>
 
             <section class="inventory-bottom">
 
@@ -288,7 +337,7 @@
         </main>
 
     </div>
-<script src="../JS/inventory.js"></script>
+    <script src="../JS/inventory.js"></script>
 </body>
 
 </html>
