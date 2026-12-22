@@ -89,6 +89,12 @@
     display: inline-block;
 }
 
+.action{
+    /* display: flex; */
+    /* align-items: right; */
+    /* justify-content: ; */
+}
+
 .outstock-status  {
     background: #ffe9e9;
     color: #e65b5b;
