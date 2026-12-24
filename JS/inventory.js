@@ -187,24 +187,23 @@ fetch('../data.csv')
 
 
         tableBody.addEventListener("click", (e) => {
+
             let clickBtn = e.target.closest(".delete-btn");
-            //   console.log(clickBtn);
-
             if (clickBtn && clickBtn.classList.contains("delete-btn")) {
-                // console.log("Delete Button");
                 let clickRow = clickBtn.closest("tr");
-                // console.log(clickRow);
+                let productID = clickRow.querySelector("td").textContent;
+                // console.log(productID);
 
-                let removeClickrow = clickRow.remove();
-                // console.log(removeClickrow);
+                let a = final_Object_result.filter(product => product.product_id !== productID)
+                final_Object_result = a;
 
-
+                localStorage.setItem("product", JSON.stringify(final_Object_result));
+                
             }
-
 
         })
 
-  
+
 
         searchBar.addEventListener("input", () => {
             let inputValue = searchBar.value;
@@ -329,18 +328,18 @@ fetch('../data.csv')
             let endIndex = startIndex + itemperPage;
             let newpageContent = final_Object_result.slice(startIndex, endIndex);
 
+
+            let resultStorage = localStorage.getItem("product");
+            let convert = JSON.parse(resultStorage);
             showProduct(newpageContent);
 
             // inventoryForm.reset();
         })
 
 
-        let resultStorage = localStorage.getItem("product");
-        let convert = JSON.parse(resultStorage);
-
-        if (convert != null) {
-            final_Object_result = convert;
-        }
+        // if (convert != null) {
+        //     final_Object_result = convert;
+        // }
 
 
     })
