@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockPilot | Orders</title>
+
+    <link rel="stylesheet" href="orders.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            Stock<span>Pilot.</span>
+        </div>
+
+        <div class="menu-heading">MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="index.html">
+                <i class="fa-solid fa-border-all"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="products.html">
+                <i class="fa-solid fa-box"></i>
+                <span>Products</span>
+            </a>
+
+            <a href="inventory.html">
+                <i class="fa-solid fa-warehouse"></i>
+                <span>Inventory</span>
+            </a>
+
+            <a href="orders.html" class="active">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Orders</span>
+            </a>
+
+            <a href="suppliers.html">
+                <i class="fa-solid fa-truck"></i>
+                <span>Suppliers</span>
+            </a>
+
+            <a href="reports.html">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Reports</span>
+            </a>
+
+        </nav>
+
+        <div class="menu-heading bottom-heading">GENERAL</div>
+
+        <nav class="sidebar-menu">
+            <a href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="profile-avatar">HA</div>
+            <div>
+                <h4>Admin User</h4>
+                <p>Administrator</p>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="orders-header">
+            <div>
+                <span class="page-label">MANAGEMENT</span>
+                <h1>Orders</h1>
+                <p>Manage and track customer orders.</p>
+            </div>
+
+            <button class="add-order-btn">
+                <i class="fa-solid fa-plus"></i>
+                Add Order
+            </button>
+        </div>
+
+
+        <!-- Statistics -->
+        <section class="order-stats">
+
+            <div class="order-stat-card orange-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+                <div>
+                    <p>Total Orders</p>
+                    <h2>128</h2>
+                    <span>All customer orders</span>
+                </div>
+            </div>
+
+            <div class="order-stat-card yellow-card">
+                <div class="stat-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+                <div>
+                    <p>Pending</p>
+                    <h2>18</h2>
+                    <span>Waiting for processing</span>
+                </div>
+            </div>
+
+            <div class="order-stat-card green-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <p>Completed</p>
+                    <h2>96</h2>
+                    <span>Successfully delivered</span>
+                </div>
+            </div>
+
+            <div class="order-stat-card red-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </div>
+                <div>
+                    <p>Cancelled</p>
+                    <h2>14</h2>
+                    <span>Cancelled orders</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Search and Filters -->
+        <section class="orders-toolbar">
+
+            <div class="order-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search by Order ID or Customer...">
+            </div>
+
+            <select>
+                <option>All Status</option>
+                <option>Pending</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+            </select>
+
+            <select>
+                <option>All Dates</option>
+                <option>Today</option>
+                <option>This Week</option>
+                <option>This Month</option>
+            </select>
+
+        </section>
+
+
+        <!-- Orders Table -->
+        <section class="orders-table-section">
+
+            <div class="table-heading">
+                <div>
+                    <h2>All Orders</h2>
+                    <span>128 Total Orders</span>
+                </div>
+
+                <i class="fa-solid fa-list-check"></i>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="orders-table">
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td class="order-id">ORD-001</td>
+                            <td>Hassan Ahmed</td>
+                            <td>Dec 24, 2026</td>
+                            <td>Rs. 80,000</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td class="order-actions">
+                                <button><i class="fa-regular fa-eye"></i></button>
+                                <button><i class="fa-solid fa-pen"></i></button>
+                                <button><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="order-id">ORD-002</td>
+                            <td>Ali Khan</td>
+                            <td>Dec 23, 2026</td>
+                            <td>Rs. 12,500</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td class="order-actions">
+                                <button><i class="fa-regular fa-eye"></i></button>
+                                <button><i class="fa-solid fa-pen"></i></button>
+                                <button><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="order-id">ORD-003</td>
+                            <td>Usman Raza</td>
+                            <td>Dec 22, 2026</td>
+                            <td>Rs. 25,000</td>
+                            <td><span class="status cancelled">Cancelled</span></td>
+                            <td class="order-actions">
+                                <button><i class="fa-regular fa-eye"></i></button>
+                                <button><i class="fa-solid fa-pen"></i></button>
+                                <button><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="order-id">ORD-004</td>
+                            <td>Ayesha Malik</td>
+                            <td>Dec 21, 2026</td>
+                            <td>Rs. 18,750</td>
+                            <td><span class="status completed">Completed</span></td>
+                            <td class="order-actions">
+                                <button><i class="fa-regular fa-eye"></i></button>
+                                <button><i class="fa-solid fa-pen"></i></button>
+                                <button><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="order-id">ORD-005</td>
+                            <td>Zain Ul Abidin</td>
+                            <td>Dec 20, 2026</td>
+                            <td>Rs. 32,000</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td class="order-actions">
+                                <button><i class="fa-regular fa-eye"></i></button>
+                                <button><i class="fa-solid fa-pen"></i></button>
+                                <button><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Pagination -->
+            <div class="orders-pagination">
+
+                <p>Showing 1–5 of 128 orders</p>
+
+                <div>
+                    <button><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="active-page">1</button>
+                    <button>2</button>
+                    <button>3</button>
+                    <button>...</button>
+                    <button>26</button>
+                    <button><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
