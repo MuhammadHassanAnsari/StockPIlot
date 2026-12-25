@@ -24,6 +24,8 @@ let suppInput = document.getElementById("product-supplier");
 let categorysec = document.getElementById("product-category");
 let inventoryForm = document.getElementById("inventory-product-form");
 let addStockLink = document.querySelector(".inventory-action-btn");
+let movementList = document.querySelector(".movement-list");
+let lowStockAlert = document.getElementById("low-stock-alerts");
 
 
 
@@ -229,12 +231,6 @@ fetch('../data.csv')
 
         })
 
-
-        
-
-
-
-
         searchBar.addEventListener("input", () => {
             let inputValue = searchBar.value;
             let upper_Case = inputValue.toLowerCase();
@@ -362,8 +358,6 @@ fetch('../data.csv')
 
             inventoryForm.reset();
         })
-
-
 
 
 
