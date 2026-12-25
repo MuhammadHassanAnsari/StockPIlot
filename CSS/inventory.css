@@ -15,6 +15,7 @@
 
 .inventory-action-btn:hover {
     background: #e56829;
+    color: white;
 }
 
 .distribution-grid {

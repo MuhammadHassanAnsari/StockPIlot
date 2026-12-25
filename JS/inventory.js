@@ -23,7 +23,7 @@ let quanInput = document.getElementById("product-quantity");
 let suppInput = document.getElementById("product-supplier");
 let categorysec = document.getElementById("product-category");
 let inventoryForm = document.getElementById("inventory-product-form");
-
+let addStockLink = document.querySelector(".inventory-action-btn");
 
 
 
@@ -78,6 +78,13 @@ fetch('../data.csv')
 
         })
 
+        let resultStorage = localStorage.getItem("product");
+        let convert = JSON.parse(resultStorage);
+
+        if (convert != null) {
+            final_Object_result = convert;
+        }
+
         // console.log(final_Object_result);
 
         let lengthofProduct = final_Object_result.length;
@@ -114,6 +121,8 @@ fetch('../data.csv')
 
 
         let slice_result = final_Object_result.slice(0, 4);
+
+        let filteredProduct;
 
         function showProduct(product) {
             tableBody.innerHTML = "";
@@ -198,10 +207,31 @@ fetch('../data.csv')
                 final_Object_result = a;
 
                 localStorage.setItem("product", JSON.stringify(final_Object_result));
-                
+
+                lengthofProduct = final_Object_result.length;
+
+                calculatePage = Math.ceil(lengthofProduct / itemperPage);
+                if (currentPage > calculatePage) {
+                    currentPage = calculatePage;
+                }
+
+                if (currentPage < 1) {
+                    currentPage = 1;
+                }
+
+                showPage.textContent = lengthofProduct;
+
+                let startIndex = (currentPage - 1) * itemperPage;
+                let endIndex = startIndex + itemperPage;
+                let newpageContent = final_Object_result.slice(startIndex, endIndex);
+                showProduct(newpageContent)
             }
 
         })
+
+
+        
+
 
 
 
@@ -210,15 +240,15 @@ fetch('../data.csv')
             let upper_Case = inputValue.toLowerCase();
             // console.log(lower_Case);
 
-            let searchBarResult = final_Object_result.filter((product) => {
+            let filteredProduct = final_Object_result.filter((product) => {
                 let lower_Case = product.name.toLowerCase();
                 let i = lower_Case.includes(upper_Case);
                 return i;
             })
 
-            showProduct(searchBarResult);
+            showProduct(filteredProduct.slice(0, 4));
 
-            console.log(searchBarResult);
+            console.log(filteredProduct);
 
 
         })
@@ -296,7 +326,7 @@ fetch('../data.csv')
         showPage.textContent = lengthofProduct;
 
 
-        inventoryForm.addEventListener("click", (event) => {
+        inventoryForm.addEventListener("submit", (event) => {
             event.preventDefault();
             let product_id = idInput.value.toLowerCase();
             let name = nameInput.value.toLowerCase();
@@ -328,18 +358,13 @@ fetch('../data.csv')
             let endIndex = startIndex + itemperPage;
             let newpageContent = final_Object_result.slice(startIndex, endIndex);
 
-
-            let resultStorage = localStorage.getItem("product");
-            let convert = JSON.parse(resultStorage);
             showProduct(newpageContent);
 
-            // inventoryForm.reset();
+            inventoryForm.reset();
         })
 
 
-        // if (convert != null) {
-        //     final_Object_result = convert;
-        // }
+
 
 
     })
