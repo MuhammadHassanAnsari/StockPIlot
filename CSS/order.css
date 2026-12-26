@@ -1,0 +1,371 @@
+
+.order-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.order-stat-card {
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.order-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #888;
+    font-size: 13px;
+}
+
+.order-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+.order-icon.orange {
+    background: #fff0e5;
+    color: #ef7634;
+}
+
+.order-icon.yellow {
+    background: #fff6df;
+    color: #e7a52b;
+}
+
+.order-icon.green {
+    background: #e6f7ee;
+    color: #26a269;
+}
+
+.order-icon.red {
+    background: #ffe9e9;
+    color: #e65b5b;
+}
+
+.order-stat-card h2 {
+    font-size: 26px;
+    margin: 17px 0 6px;
+}
+
+.order-stat-card p {
+    color: #999;
+    font-size: 12px;
+}
+
+.order-form-panel,
+.orders-table-panel {
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 23px;
+    margin-bottom: 25px;
+}
+
+.order-form-heading,
+.orders-table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.order-form-heading h3,
+.orders-table-heading h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.order-form-heading p,
+.orders-table-heading p {
+    color: #999;
+    font-size: 12px;
+}
+
+.form-tag,
+.live-label {
+    color: #ef7634;
+    background: #fff1e8;
+    padding: 8px 11px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.order-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+}
+
+.form-group input,
+.form-group select,
+.order-toolbar select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e8e8e8;
+    border-radius: 7px;
+    outline: none;
+    font-size: 13px;
+    background: white;
+    color: #333;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.order-toolbar select:focus {
+    border-color: #ef7634;
+}
+
+.order-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.save-order-btn,
+.cancel-btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.save-order-btn {
+    background: #f07835;
+    color: white;
+}
+
+.save-order-btn:hover {
+    background: #df6828;
+}
+
+.cancel-btn {
+    background: #f1f1f1;
+    color: #555;
+}
+
+.live-label {
+    color: #26a269;
+    background: #e6f7ee;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.live-label span {
+    width: 6px;
+    height: 6px;
+    background: #26a269;
+    border-radius: 50%;
+}
+
+.order-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.order-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #e8e8e8;
+    border-radius: 7px;
+    padding: 0 12px;
+    width: 340px;
+}
+
+.order-search span {
+    color: #999;
+    font-size: 20px;
+}
+
+.order-search input {
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 12px 0;
+    font-size: 12px;
+}
+
+.order-toolbar select {
+    width: 160px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.orders-table th {
+    text-align: left;
+    color: #999;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 14px 10px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.orders-table td {
+    padding: 17px 10px;
+    font-size: 13px;
+    border-bottom: 1px solid #f1f1f1;
+    color: #444;
+}
+
+.orders-table tbody tr:hover {
+    background: #fafafa;
+}
+
+.order-id {
+    color: #ef7634 !important;
+    font-weight: 600;
+}
+
+.status-badge {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-pending {
+    color: #c28a19;
+    background: #fff6df;
+}
+
+.status-completed {
+    color: #23935f;
+    background: #e6f7ee;
+}
+
+.status-cancelled {
+    color: #d94d4d;
+    background: #ffe9e9;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 7px;
+}
+
+.action-buttons button {
+    border: none;
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.edit-order {
+    color: #ef7634;
+    background: #fff1e8;
+}
+
+.delete-order {
+    color: #d94d4d;
+    background: #ffe9e9;
+}
+
+.empty-message {
+    text-align: center;
+    color: #999 !important;
+    padding: 35px 10px !important;
+}
+
+.orders-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.orders-pagination p {
+    font-size: 12px;
+    color: #999;
+}
+
+.orders-pagination button {
+    padding: 8px 13px;
+    background: white;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.orders-pagination button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 1000px) {
+    .order-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .order-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .order-stat-card {
+        padding: 15px;
+    }
+
+    .order-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-form-heading,
+    .orders-table-heading {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .order-toolbar {
+        flex-direction: column;
+    }
+
+    .order-search,
+    .order-toolbar select {
+        width: 100%;
+    }
+
+    .orders-pagination {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}
