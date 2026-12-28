@@ -9,7 +9,6 @@ let dummyArray = [
         quantity: 2,
         total: 1000,
         status: "Pending",
-        action : "Edit Delete"
     },
 
     {
@@ -19,7 +18,6 @@ let dummyArray = [
         quantity: 1,
         total: 90000,
         status: "Pending",
-        action : "Edit Delete"
 
     },
 
@@ -31,7 +29,6 @@ let dummyArray = [
         quantity: 5,
         total: 3500,
         status: "Pending",
-        action : "Edit Delete"
 
     }
 
@@ -43,33 +40,60 @@ let b = localStorage.getItem("orderItem");
 let a = JSON.parse(b);
 // console.log(a);
 
-a.forEach(items => {
-    // console.log(items);
+function renderOrder(a) {
+    a.forEach(items =>  {
+        // console.log(items);
 
-    let createTr = document.createElement("tr");
-    let pcreateTd = document.createElement("td");
-    let ncreateTd = document.createElement("td");
-    let pocreateTd = document.createElement("td");
-    let qcreateTd = document.createElement("td");
-    let tcreateTd = document.createElement("td");
-    let screateTd = document.createElement("td");
-    let acreateTd = document.createElement("td");
+        let createTr = document.createElement("tr");
+        let pcreateTd = document.createElement("td");
+        let ncreateTd = document.createElement("td");
+        let pocreateTd = document.createElement("td");
+        let qcreateTd = document.createElement("td");
+        let tcreateTd = document.createElement("td");
+        let screateTd = document.createElement("td");
+        let acreateTd = document.createElement("td");
+        let editBtn = document.createElement("button");
+        editBtn.classList.add("edit-btn");
+        editBtn.textContent = "Edit";
 
-    pcreateTd.textContent = items.productId;
-    ncreateTd.textContent = items.name;
-    pocreateTd.textContent = items.product;
-    qcreateTd.textContent = items.quantity;
-    tcreateTd.textContent = items.total;
-    screateTd.textContent = items.status;
-    acreateTd.textContent = items.action;
+        let deleteBtn = document.createElement("button");
+        deleteBtn.classList.add("delete-btn");
+        deleteBtn.textContent = "Delete";
 
-    createTr.append(pcreateTd, ncreateTd, pocreateTd, qcreateTd, tcreateTd, screateTd, acreateTd)
-    tableBody.appendChild(createTr);
-    console.log(tableBody);
-    
+        pcreateTd.textContent = items.productId;
+        ncreateTd.textContent = items.name;
+        pocreateTd.textContent = items.product;
+        qcreateTd.textContent = items.quantity;
+        tcreateTd.textContent = items.total;
+        screateTd.textContent = items.status;
+
+        acreateTd.append(deleteBtn, editBtn)
+
+        createTr.append(pcreateTd, ncreateTd, pocreateTd, qcreateTd, tcreateTd, screateTd, acreateTd)
+        tableBody.appendChild(createTr);
+        console.log(tableBody);
+    });
+}
+
+renderOrder();
 
 
+tableBody.addEventListener("click", (e) => {
+    let click = e.target.closest(".delete-btn");
+    if (click && click.classList.contains("delete-btn")) {
+        let clickRow = click.closest("tr");
+        let productID = clickRow.querySelector("td").textContent;
+        // console.log(productID);
 
 
+        let finalArray = a.filter(items => items.productId != productID)
+        // console.log(finalArray);
+        // finalArray = data;
 
-});
+        tableBody.innerHTML = "";   
+        renderOrder(a);    
+        localStorage.setItem("Items", JSON.stringify(finalArray));
+
+
+    }
+})
