@@ -1,3 +1,6 @@
+let tableBody = document.getElementById("orders-table-body");
+
+
 let dummyArray = [
     {
         productId: "P221",
@@ -5,7 +8,8 @@ let dummyArray = [
         product: "Wire",
         quantity: 2,
         total: 1000,
-        status: "Pending"
+        status: "Pending",
+        action : "Edit Delete"
     },
 
     {
@@ -14,7 +18,9 @@ let dummyArray = [
         product: "Laptop",
         quantity: 1,
         total: 90000,
-        status: "Ordered"
+        status: "Pending",
+        action : "Edit Delete"
+
     },
 
 
@@ -24,7 +30,9 @@ let dummyArray = [
         product: "Bag",
         quantity: 5,
         total: 3500,
-        status: "Cancelled"
+        status: "Pending",
+        action : "Edit Delete"
+
     }
 
 ]
@@ -33,4 +41,35 @@ localStorage.setItem("orderItem", JSON.stringify(dummyArray));
 
 let b = localStorage.getItem("orderItem");
 let a = JSON.parse(b);
-console.log(a);
+// console.log(a);
+
+a.forEach(items => {
+    // console.log(items);
+
+    let createTr = document.createElement("tr");
+    let pcreateTd = document.createElement("td");
+    let ncreateTd = document.createElement("td");
+    let pocreateTd = document.createElement("td");
+    let qcreateTd = document.createElement("td");
+    let tcreateTd = document.createElement("td");
+    let screateTd = document.createElement("td");
+    let acreateTd = document.createElement("td");
+
+    pcreateTd.textContent = items.productId;
+    ncreateTd.textContent = items.name;
+    pocreateTd.textContent = items.product;
+    qcreateTd.textContent = items.quantity;
+    tcreateTd.textContent = items.total;
+    screateTd.textContent = items.status;
+    acreateTd.textContent = items.action;
+
+    createTr.append(pcreateTd, ncreateTd, pocreateTd, qcreateTd, tcreateTd, screateTd, acreateTd)
+    tableBody.appendChild(createTr);
+    console.log(tableBody);
+    
+
+
+
+
+
+});
