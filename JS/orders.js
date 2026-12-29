@@ -33,7 +33,10 @@ let dummyArray = [
     }
 
 ]
-localStorage.setItem("orderItem", JSON.stringify(dummyArray));
+if (localStorage.getItem("orderItem") === null) {
+    localStorage.setItem("orderItem", JSON.stringify(dummyArray));
+}
+// localStorage.setItem("orderItem", JSON.stringify(dummyArray));
 
 
 let b = localStorage.getItem("orderItem");
@@ -41,7 +44,7 @@ let a = JSON.parse(b);
 // console.log(a);
 
 function renderOrder(a) {
-    a.forEach(items =>  {
+    a.forEach(items => {
         // console.log(items);
 
         let createTr = document.createElement("tr");
@@ -75,11 +78,13 @@ function renderOrder(a) {
     });
 }
 
-renderOrder();
+renderOrder(a);
 
 
 tableBody.addEventListener("click", (e) => {
     let click = e.target.closest(".delete-btn");
+    let edit = e.target.closest(".edit-btn");
+
     if (click && click.classList.contains("delete-btn")) {
         let clickRow = click.closest("tr");
         let productID = clickRow.querySelector("td").textContent;
@@ -90,10 +95,21 @@ tableBody.addEventListener("click", (e) => {
         // console.log(finalArray);
         // finalArray = data;
 
-        tableBody.innerHTML = "";   
-        renderOrder(a);    
-        localStorage.setItem("Items", JSON.stringify(finalArray));
-
+        tableBody.innerHTML = "";
+        renderOrder(finalArray);
+        localStorage.setItem("orderItem", JSON.stringify(finalArray));
+        a = finalArray;
 
     }
+
+    if(edit && edit.classList.contains("edit-btn")){
+        let editRow = edit.closest("tr");
+        let editID = editRow.querySelector("td").textContent;
+        // console.log(editID);
+        
+        
+    }
 })
+
+// let c = localStorage.getItem("orderItem");
+// let d = JSON.parse(c);

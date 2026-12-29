@@ -13,6 +13,44 @@
     padding: 22px;
 }
 
+
+/* Action Buttons */
+.edit-btn,
+.delete-btn {
+    padding: 7px 13px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+    margin-right: 6px;
+}
+
+.edit-btn {
+    background: #fff0e6;
+    color: #e87532;
+}
+
+.edit-btn:hover {
+    background: #e87532;
+    color: #ffffff;
+}
+
+.delete-btn {
+    background: #feecec;
+    color: #dc3545;
+}
+
+.delete-btn:hover {
+    background: #dc3545;
+    color: #ffffff;
+}
+
+.orders-table td:last-child {
+    white-space: nowrap;
+}
+
 .order-stat-top {
     display: flex;
     justify-content: space-between;
