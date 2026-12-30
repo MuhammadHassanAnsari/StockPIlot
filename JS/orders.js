@@ -105,7 +105,9 @@ tableBody.addEventListener("click", (e) => {
     if(edit && edit.classList.contains("edit-btn")){
         let editRow = edit.closest("tr");
         let editID = editRow.querySelector("td").textContent;
-        // console.log(editID);
+        // console.log(editID);a
+        
+        
         
         
     }
