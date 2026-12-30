@@ -1,4 +1,5 @@
 <html>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -85,59 +86,6 @@
 
             </section>
 
-            <section class="order-form-panel">
-
-                <div class="order-form-heading">
-                    <div>
-                        <h3 id="form-heading">Create New Order</h3>
-                        <p>Add a new customer order to your records.</p>
-                    </div>
-                    <span class="form-tag">ORDER MANAGEMENT</span>
-                </div>
-
-                <form id="order-form">
-
-                    <input type="hidden" id="edit-order-id">
-
-                    <div class="order-form-grid">
-
-                        <div class="form-group">
-                            <label for="customer-name">Customer Name</label>
-                            <input type="text" id="customer-name" placeholder="Enter customer name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="order-product">Product</label>
-                            <select id="order-product" required>
-                                <option value="">Select product</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="order-quantity">Quantity</label>
-                            <input type="number" id="order-quantity" placeholder="Enter quantity" min="1" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="order-status">Order Status</label>
-                            <select id="order-status" required>
-                                <option value="Pending">Pending</option>
-                                <option value="Completed">Completed</option>
-                                <option value="Cancelled">Cancelled</option>
-                            </select>
-                        </div>
-
-                    </div>
-
-                    <div class="order-form-footer">
-                        <button type="button" id="cancel-edit-btn" class="cancel-btn" hidden>Cancel Edit</button>
-
-                        <button type="submit" class="save-order-btn" id="save-order-btn">+ Add Order</button>
-                    </div>
-
-                </form>
-
-            </section>
 
             <section class="orders-table-panel">
 
@@ -183,11 +131,7 @@
                         </thead>
 
                         <tbody id="orders-table-body">
-                            <tr>
-                                <!-- <td colspan="7" class="empty-message">
-                                    No orders found. Create your first order above.
-                                </td> -->
-                            </tr>
+
                         </tbody>
                     </table>
                 </div>
@@ -200,6 +144,90 @@
                         <button id="next-btn" disabled>Next</button>
                     </div>
                 </div>
+
+            </section>
+            <section class="order-form-panel">
+
+                <div class="order-form-heading">
+                    <div>
+                        <h3 id="form-heading">Create New Order</h3>
+                        <p>Add a new customer order to your records.</p>
+                    </div>
+                    <span class="form-tag">ORDER MANAGEMENT</span>
+                </div>
+
+                <form id="order-form">
+
+                    <input type="hidden" id="edit-order-id">
+
+                    <div class="order-form-grid">
+
+                        <div class="form-group">
+                            <label for="customer-name">Customer Name</label>
+                            <input type="text" id="customer-name" placeholder="Enter customer name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="order-product">Product</label>
+                            <select id="order-product" required>
+                                <option value="product-status">Select product</option>
+                                <option value="Laptop">Laptop</option>
+                                <option value="Mobile">Mobile</option>
+                                <option value="Keyboard">Keyboard</option>
+                                <option value="Mouse">Mouse</option>
+                                <option value="Monitor">Monitor</option>
+                                <option value="Headphones">Headphones</option>
+                                <option value="Printer">Printer</option>
+                                <option value="USB Cable">USB Cable</option>
+                                <option value="Power Bank">Power Bank</option>
+                                <option value="Webcam">Webcam</option>
+                                <option value="Office Chair">Office Chair</option>
+                                <option value="Office Table">Office Table</option>
+                                <option value="Notebook">Notebook</option>
+                                <option value="Pen">Pen</option>
+                                <option value="Marker">Marker</option>
+                                <option value="Desk Lamp">Desk Lamp</option>
+                                <option value="Router">Router</option>
+                                <option value="Speaker">Speaker</option>
+                                <option value="Tablet">Tablet</option>
+                                <option value="Hard Drive">Hard Drive</option>
+                                <option value="SSD 512GB">SSD 512GB</option>
+                                <option value="Flash Drive">Flash Drive</option>
+                                <option value="Projector">Projector</option>
+                                <option value="Microphone">Microphone</option>
+                                <option value="Whiteboard">Whiteboard</option>
+                                <option value="Bookshelf">Bookshelf</option>
+                                <option value="Smart Watch">Smart Watch</option>
+                                <option value="HDMI Cable">HDMI Cable</option>
+                                <option value="Calculator">Calculator</option>
+                                <option value="External SSD">External SSD</option>  
+
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="order-quantity">Quantity</label>
+                            <input type="number" id="order-quantity" placeholder="Enter quantity" min="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="order-status">Order Status</label>
+                            <select id="order-status" required>
+                                <option value="Pending">Pending</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="order-form-footer">
+                        <button type="button" id="cancel-edit-btn" class="cancel-btn" hidden>Cancel Edit</button>
+
+                        <button type="submit" class="save-order-btn" id="save-order-btn">+ Add Order</button>
+                    </div>  
+
+                </form>
 
             </section>
 

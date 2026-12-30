@@ -1,5 +1,7 @@
 let tableBody = document.getElementById("orders-table-body");
-
+let cancelOrderbtn = document.getElementById("cancel-edit-btn")
+let saveOrderbtn = document.getElementById("save-order-btn")
+let orderForm = document.querySelector("order-form");
 
 let dummyArray = [
     {
@@ -86,6 +88,7 @@ tableBody.addEventListener("click", (e) => {
     let edit = e.target.closest(".edit-btn");
 
     if (click && click.classList.contains("delete-btn")) {
+
         let clickRow = click.closest("tr");
         let productID = clickRow.querySelector("td").textContent;
         // console.log(productID);
@@ -102,16 +105,34 @@ tableBody.addEventListener("click", (e) => {
 
     }
 
-    if(edit && edit.classList.contains("edit-btn")){
+    if (edit && edit.classList.contains("edit-btn")) {
+
+        cancelOrderbtn.style.display = "block";
+        saveOrderbtn.textContent = "Update Order";
+
         let editRow = edit.closest("tr");
         let editID = editRow.querySelector("td").textContent;
-        // console.log(editID);a
-        
-        
-        
-        
+        // console.log(editID);
+
+        let b = a.find(item => item.productId == editID)
+        document.getElementById("customer-name").value = b.name;
+        document.getElementById("order-product").value = b.product;
+        document.getElementById("order-quantity").value = b.quantity;
+        document.getElementById("order-status").value = b.status;
+
+
+
+
     }
 })
 
-// let c = localStorage.getItem("orderItem");
-// let d = JSON.parse(c);
+cancelOrderbtn.addEventListener("click", () => {
+    saveOrderbtn.textContent = "Add Order";
+
+    document.getElementById("customer-name").value = "";
+    document.getElementById("order-product").value = "";
+    document.getElementById("order-quantity").value = "";
+    document.getElementById("order-status").value = "";
+})
+
+
