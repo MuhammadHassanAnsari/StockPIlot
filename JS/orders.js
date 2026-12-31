@@ -1,7 +1,7 @@
 let tableBody = document.getElementById("orders-table-body");
 let cancelOrderbtn = document.getElementById("cancel-edit-btn")
 let saveOrderbtn = document.getElementById("save-order-btn")
-let orderForm = document.querySelector("order-form");
+let orderForm = document.getElementById("order-form");
 
 let dummyArray = [
     {
@@ -81,6 +81,30 @@ function renderOrder(a) {
 }
 
 renderOrder(a);
+
+
+orderForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    let names = document.getElementById("customer-name").value;
+    let product = document.getElementById("order-product").value;
+    let quantity = document.getElementById("order-quantity").value;
+    let status = document.getElementById("order-status").value;
+
+    let form_value = {
+        productId: "P402",
+        name: names,
+        product: product,
+        quantity: Number(quantity),
+        status: status,
+        total: 0
+    }
+
+    a.push(form_value);
+
+    localStorage.setItem("orderItem", JSON.stringify(a))
+    renderOrder(a);
+    tableBody.innerHTML= "";
+})
 
 
 tableBody.addEventListener("click", (e) => {
